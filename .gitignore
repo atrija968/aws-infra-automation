@@ -1,0 +1,28 @@
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/terraform.tfstate*
+terraform/.terraform.lock.hcl
+
+# Ansible
+ansible/*.retry
+ansible/.ansible/
+ansible/.cache/
+ansible/inventory/*.cache*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# SSH keys
+*.pem
+*.key
+*.pub
+
+# System files
+.vscode/
+.idea/
+.DS_Store
+

@@ -1,0 +1,9 @@
+---
+- name: Configure web servers with Nginx
+  hosts: role_web
+  become: yes
+  gather_facts: yes
+
+  roles:
+    - common
+    - nginx

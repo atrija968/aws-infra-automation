@@ -1,0 +1,4 @@
+project_name: "aws-infra-automation"
+nginx_listen_port: 80
+app_index_title: "AWS Infra Automation"
+app_index_message: "Terraform + Ansible Nginx deployment behind ALB"

@@ -1,0 +1,42 @@
+---
+- name: Install Nginx
+  yum:
+    name: nginx
+    state: present
+  become: yes
+
+- name: Ensure Nginx service is enabled and started
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+  become: yes
+
+- name: Deploy Nginx main configuration
+  template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/nginx.conf
+  notify: Reload nginx
+  become: yes
+
+- name: Deploy index.html
+  template:
+    src: index.html.j2
+    dest: /usr/share/nginx/html/index.html
+    mode: "0644"
+  become: yes
+
+- name: Open firewall for HTTP if firewalld exists
+  command: firewall-cmd --permanent --add-service=http
+  when: ansible_facts.services['firewalld.service'] is defined
+  ignore_errors: yes
+  become: yes
+
+- name: Reload firewalld
+  command: firewall-cmd --reload
+  when: ansible_facts.services['firewalld.service'] is defined
+  ignore_errors: yes
+  become: yes
+
+# handlers
+- meta: flush_handlers
